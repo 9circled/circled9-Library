@@ -12,7 +12,7 @@ template <typename M>
 struct SWAG {
 private:
 	using T = typename M::T;
-	static T op(T a, T b){ return M::op(a, b); }
+	static T op(const T& a, const T& b){ return M::op(a, b); }
 	static T e(){ return M::e(); }
 	vector<pair<T, T>> fr, ba;
 
@@ -38,17 +38,17 @@ public:
 	SWAG(const vector<T>& A){
 		for (int i=0; i<A.size(); i++) push_back(A[i]);
 	}
-	int size(){ return fr.size()+ba.size(); }
-	bool empty(){ return fr.empty()&&ba.empty(); }
+	int size() const { return fr.size()+ba.size(); }
+	bool empty() const { return fr.empty()&&ba.empty(); }
 	void clear(){ fr.clear(); ba.clear(); }
-	T front(){ return (!fr.empty()) ? fr.back().first : ba.front().first; }
-	T back(){ return (!ba.empty()) ? ba.back().first : fr.front().first; }
+	T front() const { return (!fr.empty()) ? fr.back().first : ba.front().first; }
+	T back() const { return (!ba.empty()) ? ba.back().first : fr.front().first; }
 
-	void push_back(T x){
+	void push_back(const T& x){
 		if (ba.empty()) ba.emplace_back(x, x);
 		else ba.emplace_back(x, op(ba.back().second, x));
 	}
-	void push_front(T x){
+	void push_front(const T& x){
 		if (fr.empty()) fr.emplace_back(x, x);
 		else fr.emplace_back(x, op(x, fr.back().second));
 	}
@@ -60,7 +60,7 @@ public:
 		if (ba.empty()) adj(false);
 		ba.pop_back();
 	}
-	T fold(){
+	T fold() const {
 		if (fr.empty()&&ba.empty()) return e();
 		if (fr.empty()) return ba.back().second;
 		if (ba.empty()) return fr.back().second;
