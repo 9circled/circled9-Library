@@ -1,6 +1,6 @@
 ## 概要
 乗法的位数を求めるやつ。
-- $A^k\equiv1(\text{mod MOD})$ を満たす最小の $k$ のこと。
+- $A^k\equiv1(\text{mod MOD})$ を満たす最小の正整数 $k$ のこと。
 
 ## コード
 ### 必須ライブラリ
@@ -43,7 +43,7 @@ long long multiplicative_order(long long A, long long MOD){
 ```
 
 ## 仕様・機能
-- `multiplicative_order(A, MOD)`で $A^k\equiv1(\text{mod MOD})$ を満たす最小の $k$ を計算する。
+- `multiplicative_order(A, MOD)`で $A^k\equiv1(\text{mod MOD})$ を満たす最小の正整数 $k$ を計算する。
   - 存在しない場合は`-1`を返す。
 
 ## 計算量
