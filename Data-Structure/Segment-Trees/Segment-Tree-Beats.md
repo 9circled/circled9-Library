@@ -258,6 +258,64 @@ struct AddChminChmax {
 
 </details>
 
+<details>
+<summary> Assign・Div // 区間和・区間min・区間max </summary>
+
+※[`floor`](../../Math/floor.md)が必要です。
+
+要素：総和(`sum`)、最小値(`min1`)、最大値(`max1`)を管理。
+
+作用：更新(`assign`)、除算値(`div`)を管理。
+
+```cpp
+struct AssignDiv {
+	static constexpr long long INF = 1e18;
+	struct T {
+		long long sum, min1, max1;
+		T(long long x) : sum(x), min1(x), max1(x) {}
+		T(long long sum, long long min1, long long max1) : sum(sum), min1(min1), max1(max1) {}
+	};
+	struct F { long long assign, div; };
+	static T op(T l, T r){ return T{l.sum+r.sum, min(l.min1, r.min1), max(l.max1, r.max1)}; }
+	static T e(){ return T{0, INF, -INF}; }
+	static T act(T x, F f, int w){
+		if (cut(x, f, w)) return x;
+		if (f.assign!=INF){
+			x.sum = f.assign*w;
+			x.min1 = x.max1 = f.assign;
+		} else if (f.div!=1){
+			long long v1 = floor(x.min1, f.div), v2 = floor(x.max1, f.div);
+			if (v1==v2){
+				x.sum = v1*w;
+				x.min1 = x.max1 = v1;
+			} else {
+				x.sum += (v1-x.min1)*w;
+				x.min1 = v1; x.max1 = v2;
+			}
+		}
+		return x;
+	}
+	static F comp(F f, F g){
+		if (f.assign!=INF) return F{f.assign, 1};
+		if (g.assign!=INF) return F{floor(g.assign, f.div), 1};
+		return F{INF, (g.div>INF/f.div) ? INF : g.div*f.div};
+	}
+	static F id(){ return F{INF, 1}; }
+	static bool cut(T x, F f, int w){
+		if (f.assign!=INF) return x.min1==f.assign&&x.max1==f.assign;
+		return f.div==1;
+	}
+	static bool tag(T x, F f, int w){
+		if (f.assign!=INF) return true;
+		if (floor(x.max1, f.div)==floor(x.min1, f.div)) return true;
+		if (x.max1-floor(x.max1, f.div)==x.min1-floor(x.min1, f.div)) return true;
+		return false;
+	}
+};
+```
+
+</details>
+
 
 ### 関数
 以下は全て0-indexedです。
