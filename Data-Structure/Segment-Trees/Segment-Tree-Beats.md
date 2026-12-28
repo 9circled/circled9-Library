@@ -335,3 +335,4 @@ struct AssignDiv {
 - `set`・`get`・`apply`・`query`・`max_right`・`min_left`： $O(\log{N})$ 
 
 ## 使用例
+- [ABC256 Ex - I like Query Problem](https://atcoder.jp/contests/abc256/tasks/abc256_h) - [提出](https://atcoder.jp/contests/abc256/submissions/81561170)

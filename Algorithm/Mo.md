@@ -69,3 +69,4 @@ struct Mo {
 - `calc`： $O(N\sqrt{Q})$
 
 ## 使用例
+- [ABC242 G - Range Pairing Query](https://atcoder.jp/contests/abc242/tasks/abc242_g) - [提出](https://atcoder.jp/contests/abc242/submissions/81740263)
