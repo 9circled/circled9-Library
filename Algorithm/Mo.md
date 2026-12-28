@@ -20,8 +20,7 @@ struct Mo {
 		L.push_back(l); R.push_back(r);
 	}
 
-	template<typename Add, typename Del, typename Res>
-	void build(Add add, Del del, Res res){
+	void calc(auto ADD, auto DEL, auto RES){
 		int Q = L.size();
 		int sq = max(1, int(N/sqrt(Q)));
 		vector<int> qi(Q);
@@ -34,21 +33,21 @@ struct Mo {
 		for (int i : qi){
 			while (l>L[i]){
 				l--;
-				add(l);
+				ADD(l);
 			}
 			while (r<R[i]){
-				add(r);
+				ADD(r);
 				r++;
 			}
 			while (l<L[i]){
-				del(l);
+				DEL(l);
 				l++;
 			}
 			while (r>R[i]){
 				r--;
-				del(r);
+				DEL(r);
 			}
-			res(i);
+			RES(i);
 		}
 	}
 };
@@ -59,14 +58,14 @@ struct Mo {
 
 ### 関数
 - `add(l, r)`：クエリ $\lbrack l, r\rparen$ を追加します。
-- `build(add0, del0, res0)`：Moを実行します。
-  - `add0`：追加操作を行うラムダ式（引数は対応する配列のインデックス）
-  - `del0`：削除操作を行うラムダ式（引数は対応する配列のインデックス）
-  - `res0`：答えの記録を行うラムダ式（引数は対応するクエリのインデックス）
+- `calc(ADD, DEL, RES)`：Moを実行します。
+  - `ADD`：追加操作を行うラムダ式（引数は対応する配列のインデックス）
+  - `DEL`：削除操作を行うラムダ式（引数は対応する配列のインデックス）
+  - `RES`：答えの記録を行うラムダ式（引数は対応するクエリのインデックス）
 
 ## 計算量
 - 構築： $O(N)$
 - `add`： $O(1)$
-- `build`： $O(N\sqrt{Q})$
+- `calc`： $O(N\sqrt{Q})$
 
 ## 使用例
