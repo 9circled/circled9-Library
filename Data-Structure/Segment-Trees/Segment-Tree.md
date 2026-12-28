@@ -149,11 +149,11 @@ struct MAX {
 - `add(i, x)`： $A\lbrack i\rbrack$ に $x$ を足す
 - `get(i)`： $A\lbrack i\rbrack$ を返す
 - `query(l, r)`：区間 $\lbrack l, r\rparen$ に対する演算結果を返す
-- `max_right(l, check)`： $l$ を左端として区間 $\lbrack l,x\rparen$ が条件 $check$ を満たす最大の $x$ を返す
-  - $check$ はラムダ式で定義する
+- `max_right(l, check)`： $l$ を左端として区間 $\lbrack l,x\rparen$ が条件 $check$ を満たす最大の $x$ (なければ $N$)を返す
+  - $check$ はラムダ式で定義し、引数としてノードの値を渡す
   - `[&](int val){ return /*判定式*/; }` の形
   - $val$ は区間の合成値を表す。
-- `min_left(r, check)`：$r$ を右端として区間 $\lbrack x, r\rparen$ が条件 $check$ を満たす最小の $x$ を返す
+- `min_left(r, check)`：$r$ を右端として区間 $\lbrack x, r\rparen$ が条件 $check$ を満たす最小の $x$ (なければ $0$)を返す
   - $check$ は↑のと同じ
 
 ## 計算量
