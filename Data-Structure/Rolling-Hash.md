@@ -16,13 +16,9 @@ private:
 	vector<long long> hash;
 
 	static long long get_base(){
-		static long long set_base = []() {
-			random_device rd;
-			mt19937_64 rng(rd());
-			uniform_int_distribution<long long> rand(2, mod-2);
-			return rand(rng);
-		}();
-		return set_base;
+		static mt19937_64 rng(random_device{}());
+		static const long long base = uniform_int_distribution<long long>(2, mod-2)(rng);
+		return base;
 	}
 	static long long mul(long long a, long long b){
 		__uint128_t c = (__uint128_t)a * b;
@@ -104,5 +100,5 @@ using RHash = RollingHash::Hash;
 - `lcp`： $O(\log{N})$
 
 ## 使用例
-- [ABC141 E - Who Says a Pun?](https://atcoder.jp/contests/abc141/tasks/abc141_e) - [提出](https://atcoder.jp/contests/abc141/submissions/81752096)
-- [ABC284 F - ABCBAC](https://atcoder.jp/contests/abc284/tasks/abc284_f) - [提出](https://atcoder.jp/contests/abc284/submissions/81751992)
+- [ABC141 E - Who Says a Pun?](https://atcoder.jp/contests/abc141/tasks/abc141_e) - [提出](https://atcoder.jp/contests/abc141/submissions/81752198)
+- [ABC284 F - ABCBAC](https://atcoder.jp/contests/abc284/tasks/abc284_f) - [提出](https://atcoder.jp/contests/abc284/submissions/81752219)
