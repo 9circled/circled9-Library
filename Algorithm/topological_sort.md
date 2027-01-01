@@ -9,7 +9,7 @@
 ### 本体
 ```cpp
 // https://github.com/9circled/circled9-Library
-vector<int> TopologicalSort(vector<vector<int>> &G){
+vector<int> topological_sort(vector<vector<int>> &G){
 	int N = G.size();
 	vector<int> deg(N);
 	for (int i=0; i<N; i++){
@@ -34,7 +34,7 @@ vector<int> TopologicalSort(vector<vector<int>> &G){
 ```
 
 ## 仕様・機能
-- `vector<int> A = TopologicalSort(G)` でグラフ $G$ の頂点をトポロジカルソートで昇順に整列します。
+- `vector<int> A = topological_sort(G)` でグラフ $G$ の頂点をトポロジカルソートで昇順に整列します。
 - トポロジカルソートができなかった場合は空の数列が返ってきます。
 
 ## 計算量
@@ -42,4 +42,4 @@ vector<int> TopologicalSort(vector<vector<int>> &G){
 - 計算： $O(V\log{V}+E)$
 
 ## 使用例
-- [ABC223 D - Restricted Permutation](https://atcoder.jp/contests/abc223/tasks/abc223_d) - [提出](https://atcoder.jp/contests/abc223/submissions/80047121)
+- [ABC223 D - Restricted Permutation](https://atcoder.jp/contests/abc223/tasks/abc223_d) - [提出](https://atcoder.jp/contests/abc223/submissions/81791742)
